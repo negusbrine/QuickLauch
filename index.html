@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickLaunch — Hyper-Animated Speed Dial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== 10 DISTINCT THEME TOKENS ==================== */
+        :root, [data-theme="obsidian"] {
+            --bg-base: #050507;
+            --bg-gradient: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.14), transparent 45%), radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.10), transparent 45%);
+            --orb-1: rgba(99, 102, 241, 0.28);
+            --orb-2: rgba(148, 163, 184, 0.18);
+            --orb-3: rgba(79, 70, 229, 0.22);
+            --surface: rgba(18, 18, 22, 0.72);
+            --surface-solid: #111115;
+            --surface-border: rgba(255, 255, 255, 0.1);
+            --tile-bg: rgba(115, 115, 130, 0.28);
+            --tile-bg-hover: rgba(140, 140, 160, 0.42);
+            --tile-border: rgba(255, 255, 255, 0.14);
+            --tile-glow: rgba(129, 140, 248, 0.48);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #818cf8;
+            --accent-2: #c084fc;
+            --accent-contrast: #050507;
+            --spotlight: rgba(129, 140, 248, 0.12);
+            --grid-line: rgba(255, 255, 255, 0.025);
+        }
+
+        [data-theme="cyberpunk"] {
+            --bg-base: #090314;
+            --bg-gradient: radial-gradient(circle at 15% 25%, rgba(255, 0, 128, 0.2), transparent 45%), radial-gradient(circle at 85% 75%, rgba(0, 240, 255, 0.18), transparent 45%);
+            --orb-1: rgba(255, 0, 128, 0.35);
+            --orb-2: rgba(0, 240, 255, 0.32);
+            --orb-3: rgba(168, 85, 247, 0.3);
+            --surface: rgba(20, 8, 36, 0.74);
+            --surface-solid: #140824;
+            --surface-border: rgba(0, 240, 255, 0.28);
+            --tile-bg: rgba(34, 12, 60, 0.58);
+            --tile-bg-hover: rgba(58, 18, 98, 0.78);
+            --tile-border: rgba(255, 0, 128, 0.42);
+            --tile-glow: rgba(0, 240, 255, 0.62);
+            --text-primary: #fdf4ff;
+            --text-secondary: #c084fc;
+            --accent: #00f0ff;
+            --accent-2: #ff007f;
+            --accent-contrast: #090314;
+            --spotlight: rgba(0, 240, 255, 0.15);
+            --grid-line: rgba(0, 240, 255, 0.045);
+        }
+
+        [data-theme="aurora"] {
+            --bg-base: #040d1a;
+            --bg-gradient: radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.22), transparent 48%), radial-gradient(circle at 80% 30%, rgba(139, 92, 246, 0.22), transparent 50%), radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.18), transparent 48%);
+            --orb-1: rgba(16, 185, 129, 0.35);
+            --orb-2: rgba(6, 182, 212, 0.32);
+            --orb-3: rgba(139, 92, 246, 0.3);
+            --surface: rgba(8, 22, 42, 0.72);
+            --surface-solid: #08162a;
+            --surface-border: rgba(52, 211, 153, 0.22);
+            --tile-bg: rgba(16, 42, 68, 0.52);
+            --tile-bg-hover: rgba(22, 62, 92, 0.72);
+            --tile-border: rgba(52, 211, 153, 0.3);
+            --tile-glow: rgba(16, 185, 129, 0.55);
+            --text-primary: #ecfdf5;
+            --text-secondary: #6ee7b7;
+            --accent: #34d399;
+            --accent-2: #8b5cf6;
+            --accent-contrast: #040d1a;
+            --spotlight: rgba(52, 211, 153, 0.14);
+            --grid-line: rgba(52, 211, 153, 0.03);
+        }
+
+        [data-theme="sunset"] {
+            --bg-base: #16091c;
+            --bg-gradient: linear-gradient(135deg, #1b0a24 0%, #31122e 50%, #3b1c26 100%);
+            --orb-1: rgba(251, 113, 133, 0.38);
+            --orb-2: rgba(251, 191, 36, 0.3);
+            --orb-3: rgba(192, 132, 252, 0.28);
+            --surface: rgba(36, 14, 42, 0.74);
+            --surface-solid: #240e2a;
+            --surface-border: rgba(251, 146, 60, 0.26);
+            --tile-bg: rgba(120, 46, 86, 0.42);
+            --tile-bg-hover: rgba(160, 62, 102, 0.6);
+            --tile-border: rgba(251, 191, 36, 0.34);
+            --tile-glow: rgba(251, 113, 133, 0.58);
+            --text-primary: #fff7ed;
+            --text-secondary: #fdba74;
+            --accent: #fb7185;
+            --accent-2: #fbbf24;
+            --accent-contrast: #16091c;
+            --spotlight: rgba(251, 191, 36, 0.15);
+            --grid-line: rgba(251, 113, 133, 0.03);
+        }
+
+        [data-theme="matrix"] {
+            --bg-base: #020804;
+            --bg-gradient: radial-gradient(circle at 50% 20%, rgba(34, 197, 94, 0.16), transparent 55%);
+            --orb-1: rgba(34, 197, 94, 0.3);
+            --orb-2: rgba(16, 185, 129, 0.22);
+            --orb-3: rgba(74, 222, 128, 0.18);
+            --surface: rgba(4, 18, 9, 0.78);
+            --surface-solid: #041209;
+            --surface-border: rgba(74, 222, 128, 0.28);
+            --tile-bg: rgba(12, 48, 24, 0.52);
+            --tile-bg-hover: rgba(20, 82, 40, 0.74);
+            --tile-border: rgba(74, 222, 128, 0.38);
+            --tile-glow: rgba(34, 197, 94, 0.65);
+            --text-primary: #dcfce7;
+            --text-secondary: #4ade80;
+            --accent: #22c55e;
+            --accent-2: #86efac;
+            --accent-contrast: #020804;
+            --spotlight: rgba(34, 197, 94, 0.16);
+            --grid-line: rgba(34, 197, 94, 0.07);
+        }
+
+        [data-theme="crimson"] {
+            --bg-base: #12060a;
+            --bg-gradient: radial-gradient(circle at 25% 20%, rgba(225, 29, 72, 0.22), transparent 50%), radial-gradient(circle at 80% 80%, rgba(244, 114, 182, 0.14), transparent 50%);
+            --orb-1: rgba(225, 29, 72, 0.36);
+            --orb-2: rgba(251, 146, 60, 0.22);
+            --orb-3: rgba(159, 18, 57, 0.32);
+            --surface: rgba(30, 10, 16, 0.76);
+            --surface-solid: #1e0a10;
+            --surface-border: rgba(244, 63, 94, 0.28);
+            --tile-bg: rgba(88, 20, 38, 0.46);
+            --tile-bg-hover: rgba(126, 28, 52, 0.66);
+            --tile-border: rgba(253, 164, 175, 0.32);
+            --tile-glow: rgba(225, 29, 72, 0.58);
+            --text-primary: #fff1f2;
+            --text-secondary: #fda4af;
+            --accent: #fb7185;
+            --accent-2: #f59e0b;
+            --accent-contrast: #12060a;
+            --spotlight: rgba(244, 63, 94, 0.14);
+            --grid-line: rgba(244, 63, 94, 0.035);
+        }
+
+        [data-theme="oceanic"] {
+            --bg-base: #020b18;
+            --bg-gradient: radial-gradient(circle at 15% 85%, rgba(6, 182, 212, 0.24), transparent 50%), radial-gradient(circle at 85% 15%, rgba(59, 130, 246, 0.22), transparent 50%);
+            --orb-1: rgba(14, 165, 233, 0.36);
+            --orb-2: rgba(6, 182, 212, 0.3);
+            --orb-3: rgba(37, 99, 235, 0.3);
+            --surface: rgba(6, 22, 46, 0.75);
+            --surface-solid: #06162e;
+            --surface-border: rgba(56, 189, 248, 0.25);
+            --tile-bg: rgba(12, 54, 92, 0.48);
+            --tile-bg-hover: rgba(18, 78, 128, 0.68);
+            --tile-border: rgba(56, 189, 248, 0.36);
+            --tile-glow: rgba(14, 165, 233, 0.6);
+            --text-primary: #f0f9ff;
+            --text-secondary: #7dd3fc;
+            --accent: #38bdf8;
+            --accent-2: #22d3ee;
+            --accent-contrast: #020b18;
+            --spotlight: rgba(56, 189, 248, 0.14);
+            --grid-line: rgba(56, 189, 248, 0.035);
+        }
+
+        [data-theme="solar"] {
+            --bg-base: #120902;
+            --bg-gradient: radial-gradient(circle at 70% 20%, rgba(249, 115, 22, 0.26), transparent 50%), radial-gradient(circle at 20% 80%, rgba(234, 179, 8, 0.2), transparent 50%);
+            --orb-1: rgba(249, 115, 22, 0.38);
+            --orb-2: rgba(250, 204, 21, 0.3);
+            --orb-3: rgba(239, 68, 68, 0.25);
+            --surface: rgba(28, 14, 4, 0.76);
+            --surface-solid: #1c0e04;
+            --surface-border: rgba(251, 146, 60, 0.28);
+            --tile-bg: rgba(92, 42, 12, 0.48);
+            --tile-bg-hover: rgba(132, 60, 18, 0.68);
+            --tile-border: rgba(253, 186, 116, 0.34);
+            --tile-glow: rgba(249, 115, 22, 0.6);
+            --text-primary: #fff7ed;
+            --text-secondary: #fdba74;
+            --accent: #fb923c;
+            --accent-2: #facc15;
+            --accent-contrast: #120902;
+            --spotlight: rgba(249, 115, 22, 0.16);
+            --grid-line: rgba(249, 115, 22, 0.035);
+        }
+
+        [data-theme="lavender"] {
+            --bg-base: #100c20;
+            --bg-gradient: radial-gradient(circle at 25% 25%, rgba(192, 132, 252, 0.28), transparent 50%), radial-gradient(circle at 80% 70%, rgba(129, 140, 248, 0.26), transparent 50%);
+            --orb-1: rgba(192, 132, 252, 0.38);
+            --orb-2: rgba(129, 140, 248, 0.32);
+            --orb-3: rgba(244, 114, 182, 0.26);
+            --surface: rgba(26, 20, 48, 0.72);
+            --surface-solid: #1a1430;
+            --surface-border: rgba(216, 180, 254, 0.28);
+            --tile-bg: rgba(76, 56, 128, 0.46);
+            --tile-bg-hover: rgba(102, 76, 168, 0.68);
+            --tile-border: rgba(233, 213, 255, 0.34);
+            --tile-glow: rgba(192, 132, 252, 0.58);
+            --text-primary: #faf5ff;
+            --text-secondary: #d8b4fe;
+            --accent: #c084fc;
+            --accent-2: #818cf8;
+            --accent-contrast: #100c20;
+            --spotlight: rgba(192, 132, 252, 0.16);
+            --grid-line: rgba(216, 180, 254, 0.035);
+        }
+
+        [data-theme="frost"] {
+            --bg-base: #edf2f9;
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e0ecff 50%, #edf2f9 100%);
+            --orb-1: rgba(56, 189, 248, 0.32);
+            --orb-2: rgba(99, 102, 241, 0.22);
+            --orb-3: rgba(165, 243, 252, 0.45);
+            --surface: rgba(255, 255, 255, 0.78);
+            --surface-solid: #ffffff;
+            --surface-border: rgba(15, 23, 42, 0.12);
+            --tile-bg: rgba(255, 255, 255, 0.75);
+            --tile-bg-hover: rgba(255, 255, 255, 0.96);
+            --tile-border: rgba(15, 23, 42, 0.12);
+            --tile-glow: rgba(59, 130, 246, 0.34);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #2563eb;
+            --accent-2: #0ea5e9;
+            --accent-contrast: #ffffff;
+            --spotlight: rgba(59, 130, 246, 0.12);
+            --grid-line: rgba(15, 23, 42, 0.045);
+        }
+
+        /* ==================== BASE & THEME TRANSITIONS ==================== */
+        html, body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s ease;
+        }
+
+        /* Theme helper utility classes */
+        .theme-surface {
+            background: var(--surface);
+            border: 1px solid var(--surface-border);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+        }
+        .theme-solid {
+            background: var(--surface-solid);
+            border: 1px solid var(--surface-border);
+        }
+        .theme-text { color: var(--text-primary); }
+        .theme-muted { color: var(--text-secondary); }
+        .theme-accent-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: var(--accent-contrast);
+        }
+
+        /* ==================== ANIMATED AMBIENT BACKGROUND ==================== */
+        #ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background: var(--bg-gradient);
+            transition: background 0.6s ease;
+        }
+
+        /* Subtle grid overlay (especially awesome on Matrix & Cyberpunk) */
+        #ambient-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 30%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 30%, transparent 100%);
+        }
+
+        /* Drifting morphing orbs */
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.85;
+            will-change: transform;
+            transition: background 0.8s ease;
+        }
+        .orb-1 {
+            width: 520px; height: 520px;
+            top: -120px; left: -100px;
+            background: var(--orb-1);
+            animation: driftOne 22s ease-in-out infinite alternate;
+        }
+        .orb-2 {
+            width: 460px; height: 460px;
+            bottom: -100px; right: -80px;
+            background: var(--orb-2);
+            animation: driftTwo 26s ease-in-out infinite alternate;
+        }
+        .orb-3 {
+            width: 380px; height: 380px;
+            top: 38%; left: 45%;
+            background: var(--orb-3);
+            animation: driftThree 19s ease-in-out infinite alternate;
+        }
+
+        @keyframes driftOne {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(110px, 70px) scale(1.15); }
+            100% { transform: translate(-30px, 120px) scale(0.95); }
+        }
+        @keyframes driftTwo {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-120px, -60px) scale(1.2); }
+            100% { transform: translate(-40px, -110px) scale(0.9); }
+        }
+        @keyframes driftThree {
+            0% { transform: translate(-50%, -50%) scale(0.9); }
+            50% { transform: translate(-35%, -65%) scale(1.22); }
+            100% { transform: translate(-65%, -35%) scale(1); }
+        }
+
+        /* Mouse-tracking radial spotlight */
+        #cursor-spotlight {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(620px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight), transparent 45%);
+            transition: background 0.1s ease;
+        }
+
+        /* Matrix scanline effect */
+        [data-theme="matrix"] #ambient-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.09) 0px, rgba(0,0,0,0.09) 1px, transparent 1px, transparent 3px);
+            pointer-events: none;
+        }
+
+        /* ==================== SHORTCUT TILES & 3D TILT ==================== */
+        .shortcut-card {
+            perspective: 700px;
+            transform-style: preserve-3d;
+        }
+
+        /* Staggered spring entrance animation */
+        @keyframes tileFlyIn {
+            0% {
+                opacity: 0;
+                transform: translateY(28px) scale(0.84);
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        .tile-enter {
+            opacity: 0;
+            animation: tileFlyIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .shortcut-tile-box {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: var(--tile-bg);
+            border: 1px solid var(--tile-border);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition:
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.22s ease,
+                border-color 0.22s ease,
+                box-shadow 0.28s ease;
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Glossy specular sheen sweep on hover */
+        .shortcut-tile-box::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.32) 48%, transparent 72%);
+            transform: translateX(-130%) skewX(-18deg);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            z-index: 2;
+        }
+        .shortcut-card:hover .shortcut-tile-box::before {
+            transform: translateX(130%) skewX(-18deg);
+        }
+
+        .shortcut-card:hover .shortcut-tile-box {
+            background: var(--tile-bg-hover);
+            border-color: var(--accent);
+            box-shadow:
+                0 14px 32px -6px var(--tile-glow),
+                0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+        }
+
+        /* Icon spring pop inside tile */
+        .tile-icon-el {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .shortcut-card:hover .tile-icon-el {
+            transform: scale(1.14) translateZ(18px);
+        }
+
+        /* Compact view modifier */
+        .compact-mode .shortcut-tile-box {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+        }
+        .compact-mode .shortcut-card {
+            width: 82px !important;
+        }
+
+        /* Drag and drop feedback */
+        .shortcut-card.dragging {
+            opacity: 0.35;
+            transform: scale(0.9);
+        }
+        .shortcut-card.drag-over .shortcut-tile-box {
+            outline: 2px dashed var(--accent);
+            outline-offset: 4px;
+            transform: scale(1.06);
+        }
+
+        /* Three-dot hover menu button */
+        .tile-menu-btn {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease;
+        }
+        .shortcut-card:hover .tile-menu-btn,
+        .shortcut-card:focus-within .tile-menu-btn,
+        .tile-menu-btn.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        @media (hover: none) {
+            .tile-menu-btn { opacity: 0.9; transform: scale(1); }
+        }
+
+        /* Ripple burst on click */
+        .ripple-wave {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: rippleBurst 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            background: radial-gradient(circle, rgba(255,255,255,0.65) 0%, var(--accent) 100%);
+            opacity: 0.55;
+            pointer-events: none;
+            z-index: 3;
+        }
+        @keyframes rippleBurst {
+            to {
+                transform: scale(3.5);
+                opacity: 0;
+            }
+        }
+
+        /* Glowing "+" Add Button */
+        #add-shortcut-box {
+            background: var(--tile-bg);
+            border: 1px solid var(--tile-border);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+        }
+        #add-shortcut-btn:hover #add-shortcut-box {
+            transform: translateY(-4px) scale(1.08);
+            border-color: var(--accent);
+            box-shadow: 0 14px 36px -4px var(--tile-glow);
+        }
+        #add-shortcut-btn:active #add-shortcut-box {
+            transform: translateY(-1px) scale(0.96);
+        }
+        #add-shortcut-btn:hover svg {
+            transform: rotate(90deg);
+        }
+        #add-shortcut-btn svg {
+            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ==================== MODALS, DRAWERS & TOASTS ==================== */
+        @keyframes springIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(14px); filter: blur(6px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+        .modal-animate {
+            animation: springIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        #theme-drawer {
+            transform: translateX(105%);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #theme-drawer.open {
+            transform: translateX(0);
+        }
+
+        @keyframes toastPop {
+            0% { opacity: 0; transform: translate(-50%, 16px) scale(0.94); }
+            100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        .toast-animate {
+            animation: toastPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--surface-border); border-radius: 9999px; }
+
+        /* Reduced motion accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-orb, .tile-enter, .modal-animate, .toast-animate {
+                animation: none !important;
+                opacity: 1 !important;
+                filter: none !important;
+            }
+            .shortcut-tile-box, .shortcut-tile-box::before, .tile-icon-el {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== ANIMATED AMBIENT BACKGROUND ==================== -->
+    <div id="ambient-bg">
+        <div id="ambient-grid"></div>
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+        <div id="cursor-spotlight"></div>
+    </div>
+
+    <!-- ==================== LOADING OVERLAY ==================== -->
+    <div id="app-loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4" style="background: var(--bg-base);">
+        <div class="w-16 h-16 rounded-2xl theme-surface flex items-center justify-center animate-pulse shadow-2xl">
+            <svg class="w-8 h-8" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+        </div>
+        <p class="text-sm font-medium tracking-wide theme-muted">Initializing QuickLaunch...</p>
+    </div>
+
+    <!-- ==================== AUTHENTICATION / LOGIN VIEW ==================== -->
+    <div id="auth-view" class="hidden min-h-screen w-full flex flex-col items-center justify-center px-4 py-10 relative z-10">
+        <!-- Theme Picker Trigger on Login Screen -->
+        <button
+            type="button"
+            class="open-theme-drawer-btn fixed top-5 right-5 z-20 theme-surface px-3.5 py-2 rounded-full flex items-center gap-2 text-xs font-semibold theme-text hover:scale-105 active:scale-95 transition-transform shadow-lg"
+        >
+            <svg class="w-4 h-4" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+            </svg>
+            <span class="hidden sm:inline">Themes</span>
+        </button>
+
+        <div class="w-full max-w-[400px] modal-animate">
+            <!-- Brand Header -->
+            <div class="flex flex-col items-center text-center mb-8">
+                <div class="w-16 h-16 rounded-[20px] flex items-center justify-center shadow-2xl mb-4" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 12px 30px -6px var(--tile-glow);">
+                    <svg class="w-8 h-8" style="color: var(--accent-contrast);" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                </div>
+                <h1 class="font-display text-3xl font-bold tracking-tight theme-text">QuickLaunch</h1>
+                <p class="text-sm theme-muted mt-1.5">Your hyper-animated speed dial, synced everywhere.</p>
+            </div>
+
+            <!-- Glassmorphic Auth Card -->
+            <div class="theme-surface rounded-[28px] p-6 sm:p-8 shadow-2xl">
+                <!-- Toggle Tabs -->
+                <div class="grid grid-cols-2 p-1 rounded-2xl mb-6" style="background: rgba(0,0,0,0.18); border: 1px solid var(--surface-border);">
+                    <button type="button" id="tab-signin" class="py-2 text-xs font-bold rounded-xl transition-all">
+                        Sign In
+                    </button>
+                    <button type="button" id="tab-signup" class="py-2 text-xs font-bold rounded-xl transition-all">
+                        Create Account
+                    </button>
+                </div>
+
+                <!-- Error Banner -->
+                <div id="auth-error" class="hidden mb-4 p-3 rounded-xl bg-red-500/15 border border-red-500/35 text-red-400 text-xs leading-relaxed"></div>
+
+                <!-- Email / Password Form -->
+                <form id="auth-form" class="space-y-4">
+                    <div>
+                        <label for="auth-email" class="block text-xs font-semibold theme-muted mb-1.5">Email address</label>
+                        <input
+                            id="auth-email"
+                            type="email"
+                            required
+                            autocomplete="email"
+                            placeholder="you@example.com"
+                            class="w-full px-4 py-2.5 rounded-xl text-sm theme-text placeholder-opacity-40 focus:outline-none transition-all"
+                            style="background: rgba(0,0,0,0.18); border: 1px solid var(--surface-border);"
+                        >
+                    </div>
+                    <div>
+                        <label for="auth-password" class="block text-xs font-semibold theme-muted mb-1.5">Password</label>
+                        <input
+                            id="auth-password"
+                            type="password"
+                            required
+                            minlength="6"
+                            autocomplete="current-password"
+                            placeholder="••••••••"
+                            class="w-full px-4 py-2.5 rounded-xl text-sm theme-text placeholder-opacity-40 focus:outline-none transition-all"
+                            style="background: rgba(0,0,0,0.18); border: 1px solid var(--surface-border);"
+                        >
+                    </div>
+                    <button
+                        type="submit"
+                        id="auth-submit-btn"
+                        class="theme-accent-btn w-full py-3 px-4 font-bold text-sm rounded-xl transition-all hover:opacity-95 hover:scale-[1.01] active:scale-[0.98] flex items-center justify-center gap-2 shadow-lg disabled:opacity-50"
+                    >
+                        <span id="auth-submit-text">Sign In</span>
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full" style="border-top: 1px solid var(--surface-border);"></div>
+                    </div>
+                    <div class="relative flex justify-center text-[11px] uppercase tracking-wider">
+                        <span class="px-3 rounded-full theme-muted font-semibold" style="background: var(--surface-solid);">Or continue with</span>
+                    </div>
+                </div>
+
+                <!-- Google Sign-In -->
+                <button
+                    type="button"
+                    id="google-signin-btn"
+                    class="w-full py-2.5 px-4 font-semibold text-sm rounded-xl transition-all flex items-center justify-center gap-2.5 hover:scale-[1.01] active:scale-[0.98] theme-text disabled:opacity-50"
+                    style="background: rgba(255,255,255,0.06); border: 1px solid var(--surface-border);"
+                >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    <span>Google</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN DASHBOARD VIEW ==================== -->
+    <div id="dashboard-view" class="hidden min-h-screen w-full flex flex-col justify-between relative z-10">
+
+        <!-- Floating Glass Header -->
+        <header class="w-full px-3 sm:px-6 pt-4 pb-2 flex justify-center">
+            <div class="w-full max-w-[1280px] theme-surface rounded-2xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-3 shadow-xl">
+                <!-- Left: Brand & Greeting + Search -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="flex items-center gap-2.5 select-none flex-shrink-0">
+                        <div class="w-8 h-8 rounded-xl flex items-center justify-center shadow-md" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
+                            <svg class="w-4 h-4" style="color: var(--accent-contrast);" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                            </svg>
+                        </div>
+                        <div class="hidden md:flex flex-col leading-tight">
+                            <span class="font-display text-sm font-bold theme-text">QuickLaunch</span>
+                            <span id="greeting-text" class="text-[11px] font-medium theme-muted">Welcome back</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Search Input -->
+                    <div class="relative flex items-center ml-1 sm:ml-2">
+                        <button id="search-toggle-btn" title="Filter shortcuts (/)" class="p-2 rounded-xl theme-muted hover:opacity-100 transition-all" style="background: rgba(255,255,255,0.04);">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+                            </svg>
+                        </button>
+                        <input
+                            id="search-input"
+                            type="text"
+                            placeholder="Filter... (/)"
+                            class="hidden w-32 sm:w-56 ml-2 px-3 py-1.5 text-xs rounded-xl theme-text focus:outline-none transition-all"
+                            style="background: rgba(0,0,0,0.18); border: 1px solid var(--surface-border);"
+                        >
+                    </div>
+                </div>
+
+                <!-- Right: Theme Picker + Menu + Profile -->
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <!-- Theme Picker Button -->
+                    <button
+                        type="button"
+                        class="open-theme-drawer-btn px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs font-semibold theme-text transition-all hover:scale-105 active:scale-95"
+                        style="background: rgba(255,255,255,0.06); border: 1px solid var(--surface-border);"
+                        title="Switch Theme (10 Themes)"
+                    >
+                        <span class="w-3 h-3 rounded-full shadow-inner" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));"></span>
+                        <span class="hidden sm:inline">Themes</span>
+                    </button>
+
+                    <!-- Global Options Menu -->
+                    <div id="global-menu-wrapper" class="relative">
+                        <button
+                            id="global-menu-btn"
+                            title="More options"
+                            class="w-8 h-8 rounded-xl flex items-center justify-center theme-muted hover:opacity-100 transition-all"
+                            style="background: rgba(255,255,255,0.04);"
+                        >
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="5" r="2"/>
+                                <circle cx="12" cy="12" r="2"/>
+                                <circle cx="12" cy="19" r="2"/>
+                            </svg>
+                        </button>
+
+                        <div id="global-menu-dropdown" class="hidden absolute right-0 top-11 w-56 theme-solid rounded-2xl shadow-2xl py-1.5 z-40 modal-animate">
+                            <button data-action="sort-alpha" class="w-full px-4 py-2 text-left text-xs theme-text hover:bg-white/10 flex items-center gap-2.5 transition-colors">
+                                <svg class="w-4 h-4 theme-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/></svg>
+                                Sort alphabetically
+                            </button>
+                            <button data-action="toggle-compact" class="w-full px-4 py-2 text-left text-xs theme-text hover:bg-white/10 flex items-center gap-2.5 transition-colors">
+                                <svg class="w-4 h-4 theme-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                                <span id="compact-toggle-label">Compact view</span>
+                            </button>
+                            <div class="my-1" style="border-top: 1px solid var(--surface-border);"></div>
+                            <button data-action="export-json" class="w-full px-4 py-2 text-left text-xs theme-text hover:bg-white/10 flex items-center gap-2.5 transition-colors">
+                                <svg class="w-4 h-4 theme-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                Export JSON
+                            </button>
+                            <button data-action="import-json" class="w-full px-4 py-2 text-left text-xs theme-text hover:bg-white/10 flex items-center gap-2.5 transition-colors">
+                                <svg class="w-4 h-4 theme-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                Import JSON
+                            </button>
+                            <div class="my-1" style="border-top: 1px solid var(--surface-border);"></div>
+                            <button data-action="reset-defaults" class="w-full px-4 py-2 text-left text-xs text-amber-400 hover:bg-white/10 flex items-center gap-2.5 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                                Load Starter Pack (12)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- User Avatar + Sign Out -->
+                    <div class="hidden sm:flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full" style="background: rgba(255,255,255,0.05); border: 1px solid var(--surface-border);">
+                        <img id="user-avatar" src="" alt="Avatar" class="w-6 h-6 rounded-full object-cover hidden">
+                        <div id="user-avatar-fallback" class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold uppercase" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-contrast);">U</div>
+                        <span id="user-email-display" class="text-xs font-medium theme-text max-w-[130px] truncate"></span>
+                    </div>
+                    <button
+                        id="signout-btn"
+                        title="Sign Out"
+                        class="px-3 py-1.5 rounded-xl text-xs font-semibold theme-muted hover:text-red-400 hover:bg-red-500/10 transition-all"
+                    >
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Center Grid -->
+        <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-8 py-10 w-full max-w-[1280px] mx-auto">
+            <!-- Shortcuts Row / Grid -->
+            <div id="shortcuts-grid" class="flex flex-wrap items-start justify-center gap-x-3 gap-y-7 sm:gap-x-4 sm:gap-y-8 max-w-full transition-all"></div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden flex-col items-center justify-center text-center my-8 px-4 modal-animate">
+                <p class="text-sm theme-muted mb-5 max-w-sm">
+                    Your dashboard is empty. Add your own shortcuts or load the 12-tile starter pack.
+                </p>
+                <button
+                    id="add-starter-pack-btn"
+                    class="theme-accent-btn px-6 py-2.5 text-xs font-bold rounded-full transition-all hover:scale-105 active:scale-95 flex items-center gap-2 shadow-xl"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                    Add Starter Pack (12 shortcuts)
+                </button>
+            </div>
+
+            <!-- Centered Glowing "+" Add Shortcut Tile -->
+            <div class="mt-12 flex flex-col items-center">
+                <button id="add-shortcut-btn" title="Add shortcut" class="group flex flex-col items-center gap-2.5 focus:outline-none">
+                    <div id="add-shortcut-box" class="w-[72px] h-[72px] rounded-[20px] flex items-center justify-center relative overflow-hidden">
+                        <svg class="w-8 h-8 theme-text stroke-[2.3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                        </svg>
+                    </div>
+                    <span class="text-[12px] font-semibold theme-muted group-hover:opacity-100 transition-opacity">Add shortcut</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Minimal Footer -->
+        <footer class="w-full py-4 text-center">
+            <p class="text-[11px] theme-muted opacity-65 select-none">
+                Drag tiles to reorder &bull; Hover for 3D tilt &amp; actions &bull; Press <kbd class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px]">/</kbd> to filter
+            </p>
+        </footer>
+    </div>
+
+    <!-- ==================== THEME PICKER DRAWER (10 THEMES) ==================== -->
+    <div id="theme-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs transition-opacity"></div>
+    <aside id="theme-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-[340px] theme-solid shadow-2xl flex flex-col">
+        <div class="flex items-center justify-between px-6 py-5" style="border-bottom: 1px solid var(--surface-border);">
+            <div>
+                <h2 class="font-display text-lg font-bold theme-text">Themes</h2>
+                <p class="text-xs theme-muted mt-0.5">10 crafted atmospheres &bull; Synced</p>
+            </div>
+            <button id="close-theme-drawer-btn" class="p-2 rounded-xl theme-muted hover:bg-white/10 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <div id="theme-list" class="flex-1 overflow-y-auto p-4 grid grid-cols-1 gap-2.5">
+            <!-- Populated dynamically with all 10 themes -->
+        </div>
+    </aside>
+
+    <!-- ==================== ADD / EDIT SHORTCUT MODAL ==================== -->
+    <div id="shortcut-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="modal-animate w-full max-w-md theme-solid rounded-[28px] p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-5">
+                <h2 id="modal-title" class="font-display text-lg font-bold theme-text">Add shortcut</h2>
+                <button id="modal-close-btn" class="p-1.5 rounded-xl theme-muted hover:bg-white/10 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Live Tile Preview -->
+            <div class="flex flex-col items-center justify-center py-6 mb-5 rounded-2xl" style="background: rgba(0,0,0,0.22); border: 1px solid var(--surface-border);">
+                <div class="shortcut-tile-box flex items-center justify-center">
+                    <img id="preview-icon-img" src="" alt="" class="w-10 h-10 object-contain hidden rounded-lg">
+                    <span id="preview-icon-fallback" class="text-2xl font-bold theme-text select-none">?</span>
+                </div>
+                <span id="preview-title" class="mt-3 text-xs font-semibold theme-text max-w-[160px] truncate">Shortcut Name</span>
+            </div>
+
+            <form id="shortcut-form" class="space-y-4">
+                <input type="hidden" id="shortcut-id-input">
+                <div>
+                    <label for="shortcut-name-input" class="block text-xs font-semibold theme-muted mb-1.5">Name</label>
+                    <input
+                        id="shortcut-name-input"
+                        type="text"
+                        required
+                        maxlength="40"
+                        placeholder="e.g., YouTube"
+                        class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-text focus:outline-none transition-all"
+                        style="background: rgba(0,0,0,0.18); border: 1px solid var(--surface-border);"
+                    >
+                </div>
+                <div>
+                    <label for="shortcut-url-input" class="block text-xs font-semibold theme-muted mb-1.5">URL</label>
+                    <input
+                        id="shortcut-url-input"
+                        type="text"
+                        required
+                        placeholder="e.g., youtube.com"
+                        class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-text focus:outline-none transition-all"
+                        style="background: rgba(0,0,0,0.18); border: 1px solid var(--surface-border);"
+                    >
+                </div>
+                <div>
+                    <label for="shortcut-icon-input" class="block text-xs font-semibold theme-muted mb-1.5">Custom Icon URL <span class="opacity-60">(optional)</span></label>
+                    <input
+                        id="shortcut-icon-input"
+                        type="text"
+                        placeholder="Auto-fetched if left blank"
+                        class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-text focus:outline-none transition-all"
+                        style="background: rgba(0,0,0,0.18); border: 1px solid var(--surface-border);"
+                    >
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" id="modal-cancel-btn" class="px-4 py-2 text-xs font-semibold theme-muted hover:bg-white/10 rounded-xl transition-colors" style="border: 1px solid var(--surface-border);">
+                        Cancel
+                    </button>
+                    <button type="submit" id="modal-save-btn" class="theme-accent-btn px-5 py-2 text-xs font-bold rounded-xl transition-all hover:scale-105 active:scale-95">
+                        Save Shortcut
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="modal-animate w-full max-w-sm theme-solid rounded-[28px] p-6 shadow-2xl">
+            <h3 id="confirm-title" class="font-display text-base font-bold theme-text mb-2">Are you sure?</h3>
+            <p id="confirm-message" class="text-xs theme-muted leading-relaxed mb-6"></p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button id="confirm-cancel-btn" class="px-4 py-2 text-xs font-semibold theme-muted hover:bg-white/10 rounded-xl transition-colors" style="border: 1px solid var(--surface-border);">
+                    Cancel
+                </button>
+                <button id="confirm-ok-btn" class="px-4 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-500 rounded-xl transition-colors">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden File Input for JSON Import -->
+    <input id="import-file-input" type="file" accept="application/json" class="hidden">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 theme-solid theme-text text-xs font-semibold rounded-full shadow-2xl toast-animate flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- ==================== FIREBASE & APP LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signInWithPopup,
+            GoogleAuthProvider,
+            signInWithCustomToken,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            addDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            writeBatch
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ---- Theme Catalog (10 Themes) ----
+        const THEMES = [
+            { id: 'obsidian', name: 'Obsidian', desc: 'OLED black & indigo glass', swatches: ['#050507', '#818cf8', '#c084fc'] },
+            { id: 'cyberpunk', name: 'Cyberpunk', desc: 'Neon magenta & cyan glow', swatches: ['#090314', '#ff007f', '#00f0ff'] },
+            { id: 'aurora', name: 'Aurora', desc: 'Northern lights & emerald', swatches: ['#040d1a', '#34d399', '#8b5cf6'] },
+            { id: 'sunset', name: 'Sunset Vapor', desc: 'Warm dusk plum & coral', swatches: ['#16091c', '#fb7185', '#fbbf24'] },
+            { id: 'matrix', name: 'Emerald Matrix', desc: 'Phosphor green & grid', swatches: ['#020804', '#22c55e', '#86efac'] },
+            { id: 'crimson', name: 'Crimson Velvet', desc: 'Ruby red & rose gold', swatches: ['#12060a', '#fb7185', '#f59e0b'] },
+            { id: 'oceanic', name: 'Oceanic', desc: 'Abyssal blue & aqua', swatches: ['#020b18', '#38bdf8', '#22d3ee'] },
+            { id: 'solar', name: 'Solar Flare', desc: 'Ember orange & molten gold', swatches: ['#120902', '#fb923c', '#facc15'] },
+            { id: 'lavender', name: 'Lavender Dream', desc: 'Twilight lilac & orchid', swatches: ['#100c20', '#c084fc', '#818cf8'] },
+            { id: 'frost', name: 'Arctic Frost', desc: 'Clean icy light glass', swatches: ['#edf2f9', '#2563eb', '#0ea5e9'] },
+        ];
+
+        // Starter pack (12 shortcuts)
+        const STARTER_PACK = [
+            { title: "Chess.com", url: "https://www.chess.com", customIcon: "" },
+            { title: "Instagram", url: "https://www.instagram.com", customIcon: "" },
+            { title: "Google Gemini", url: "https://gemini.google.com", customIcon: "" },
+            { title: "ChatGPT", url: "https://chatgpt.com", customIcon: "" },
+            { title: "GitHub", url: "https://github.com", customIcon: "" },
+            { title: "Facebook", url: "https://www.facebook.com", customIcon: "" },
+            { title: "YouTube", url: "https://www.youtube.com", customIcon: "" },
+            { title: "Internet Archive", url: "https://archive.org", customIcon: "" },
+            { title: "Grok", url: "https://grok.com", customIcon: "" },
+            { title: "iwantchess", url: "https://iwantchess.com", customIcon: "" },
+            { title: "Google Drive", url: "https://drive.google.com", customIcon: "" },
+            { title: "Pinterest", url: "https://www.pinterest.com", customIcon: "" }
+        ];
+
+        // ---- Firebase Init ----
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'quicklaunch-default';
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : {
+                apiKey: "AIzaSyD7UqvrOx5kRTohb3qrHksMFsBlFGySIqM",
+                authDomain: "quicklaunch-58a0e.firebaseapp.com",
+                projectId: "quicklaunch-58a0e",
+                storageBucket: "quicklaunch-58a0e.firebasestorage.app",
+                messagingSenderId: "809117302649",
+                appId: "1:809117302649:web:61a92d228fa92e9c8ff9a8",
+                measurementId: "G-Z554RRL510"
+            };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        // ---- State ----
+        let currentUser = null;
+        let currentTheme = localStorage.getItem('quicklaunch_theme') || 'obsidian';
+        let shortcuts = [];
+        let unsubscribeShortcuts = null;
+        let unsubscribeTheme = null;
+        let authMode = 'signin';
+        let isCompactMode = false;
+        let searchQuery = '';
+        let draggedShortcutId = null;
+        let confirmCallback = null;
+        let hasAnimatedEntrance = false;
+
+        // Apply saved theme immediately to prevent flash
+        document.documentElement.setAttribute('data-theme', currentTheme);
+
+        // ---- DOM Elements ----
+        const appLoader = document.getElementById('app-loader');
+        const authView = document.getElementById('auth-view');
+        const dashboardView = document.getElementById('dashboard-view');
+        const greetingText = document.getElementById('greeting-text');
+
+        const tabSignin = document.getElementById('tab-signin');
+        const tabSignup = document.getElementById('tab-signup');
+        const authForm = document.getElementById('auth-form');
+        const authEmail = document.getElementById('auth-email');
+        const authPassword = document.getElementById('auth-password');
+        const authError = document.getElementById('auth-error');
+        const authSubmitBtn = document.getElementById('auth-submit-btn');
+        const authSubmitText = document.getElementById('auth-submit-text');
+        const googleSigninBtn = document.getElementById('google-signin-btn');
+
+        const userAvatar = document.getElementById('user-avatar');
+        const userAvatarFallback = document.getElementById('user-avatar-fallback');
+        const userEmailDisplay = document.getElementById('user-email-display');
+        const signoutBtn = document.getElementById('signout-btn');
+        const shortcutsGrid = document.getElementById('shortcuts-grid');
+        const emptyState = document.getElementById('empty-state');
+        const addStarterPackBtn = document.getElementById('add-starter-pack-btn');
+        const addShortcutBtn = document.getElementById('add-shortcut-btn');
+        const searchToggleBtn = document.getElementById('search-toggle-btn');
+        const searchInput = document.getElementById('search-input');
+
+        const globalMenuBtn = document.getElementById('global-menu-btn');
+        const globalMenuDropdown = document.getElementById('global-menu-dropdown');
+        const compactToggleLabel = document.getElementById('compact-toggle-label');
+        const importFileInput = document.getElementById('import-file-input');
+
+        const themeDrawer = document.getElementById('theme-drawer');
+        const themeDrawerBackdrop = document.getElementById('theme-drawer-backdrop');
+        const closeThemeDrawerBtn = document.getElementById('close-theme-drawer-btn');
+        const themeList = document.getElementById('theme-list');
+
+        const shortcutModal = document.getElementById('shortcut-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalCancelBtn = document.getElementById('modal-cancel-btn');
+        const shortcutForm = document.getElementById('shortcut-form');
+        const shortcutIdInput = document.getElementById('shortcut-id-input');
+        const shortcutNameInput = document.getElementById('shortcut-name-input');
+        const shortcutUrlInput = document.getElementById('shortcut-url-input');
+        const shortcutIconInput = document.getElementById('shortcut-icon-input');
+        const previewIconImg = document.getElementById('preview-icon-img');
+        const previewIconFallback = document.getElementById('preview-icon-fallback');
+        const previewTitle = document.getElementById('preview-title');
+
+        const confirmModal = document.getElementById('confirm-modal');
+        const confirmTitle = document.getElementById('confirm-title');
+        const confirmMessage = document.getElementById('confirm-message');
+        const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+        const confirmOkBtn = document.getElementById('confirm-ok-btn');
+
+        const toastEl = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+        let toastTimeout = null;
+
+        // ---- Cursor Spotlight Tracking ----
+        window.addEventListener('pointermove', (e) => {
+            document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+            document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+        });
+
+        // ---- Dynamic Greeting ----
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let text = 'Good evening';
+            if (hour < 12) text = 'Good morning';
+            else if (hour < 18) text = 'Good afternoon';
+            greetingText.textContent = text;
+        }
+        updateGreeting();
+
+        // ---- Toast ----
+        function showToast(message) {
+            toastMsg.textContent = message;
+            toastEl.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toastEl.classList.add('hidden'), 2600);
+        }
+
+        // ---- Ripple Click Effect ----
+        function createRipple(el, event) {
+            const rect = el.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple-wave';
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${(event.clientX ?? rect.left + rect.width / 2) - rect.left - size / 2}px`;
+            ripple.style.top = `${(event.clientY ?? rect.top + rect.height / 2) - rect.top - size / 2}px`;
+            el.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        // ---- Theme Engine ----
+        function renderThemeList() {
+            themeList.innerHTML = '';
+            THEMES.forEach((t) => {
+                const isActive = t.id === currentTheme;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `w-full p-3.5 rounded-2xl flex items-center justify-between text-left transition-all hover:scale-[1.02] active:scale-[0.98]`;
+                btn.style.background = isActive ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.03)';
+                btn.style.border = isActive ? '1.5px solid var(--accent)' : '1px solid var(--surface-border)';
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="flex -space-x-1.5 flex-shrink-0">
+                            ${t.swatches.map(c => `<span class="w-5 h-5 rounded-full border border-white/25 shadow" style="background:${c}"></span>`).join('')}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold theme-text truncate">${t.name}</div>
+                            <div class="text-[11px] theme-muted truncate">${t.desc}</div>
+                        </div>
+                    </div>
+                    ${isActive ? `<span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background: var(--accent); box-shadow: 0 0 10px var(--accent);"></span>` : ''}
+                `;
+
+                btn.addEventListener('click', () => selectTheme(t.id));
+                themeList.appendChild(btn);
+            });
+        }
+
+        async function selectTheme(themeId, persist = true) {
+            currentTheme = themeId;
+            document.documentElement.setAttribute('data-theme', themeId);
+            localStorage.setItem('quicklaunch_theme', themeId);
+            renderThemeList();
+            setAuthMode(authMode); // refresh auth tab colors
+
+            if (persist) {
+                const found = THEMES.find(t => t.id === themeId);
+                showToast(`Theme: ${found?.name || themeId}`);
+                if (currentUser) {
+                    try {
+                        const themeRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'theme');
+                        await setDoc(themeRef, { theme: themeId, updatedAt: Date.now() }, { merge: true });
+                    } catch (err) {
+                        console.warn('Could not sync theme to Firestore:', err);
+                    }
+                }
+            }
+        }
+
+        function openThemeDrawer() {
+            renderThemeList();
+            themeDrawerBackdrop.classList.remove('hidden');
+            themeDrawer.classList.add('open');
+        }
+        function closeThemeDrawer() {
+            themeDrawer.classList.remove('open');
+            themeDrawerBackdrop.classList.add('hidden');
+        }
+
+        document.querySelectorAll('.open-theme-drawer-btn').forEach(btn => btn.addEventListener('click', openThemeDrawer));
+        closeThemeDrawerBtn.addEventListener('click', closeThemeDrawer);
+        themeDrawerBackdrop.addEventListener('click', closeThemeDrawer);
+
+        // ---- URL & Favicon Helpers ----
+        function normalizeUrl(raw) {
+            let trimmed = (raw || '').trim();
+            if (!trimmed) return '';
+            if (!/^https?:\/\//i.test(trimmed)) trimmed = 'https://' + trimmed;
+            return trimmed;
+        }
+        function extractDomain(url) {
+            try { return new URL(normalizeUrl(url)).hostname; } catch { return ''; }
+        }
+        function getFaviconUrl(url, customIcon) {
+            if (customIcon && customIcon.trim()) return customIcon.trim();
+            const domain = extractDomain(url);
+            return domain ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128` : '';
+        }
+        function getUserShortcutsCollection(uid) {
+            return collection(db, 'artifacts', appId, 'users', uid, 'shortcuts');
+        }
+
+        // ---- Confirm Modal ----
+        function openConfirmModal(title, message, onConfirm) {
+            confirmTitle.textContent = title;
+            confirmMessage.textContent = message;
+            confirmCallback = onConfirm;
+            confirmModal.classList.remove('hidden');
+        }
+        function closeConfirmModal() {
+            confirmModal.classList.add('hidden');
+            confirmCallback = null;
+        }
+        confirmCancelBtn.addEventListener('click', closeConfirmModal);
+        confirmOkBtn.addEventListener('click', async () => {
+            const cb = confirmCallback;
+            closeConfirmModal();
+            if (typeof cb === 'function') await cb();
+        });
+
+        // ---- Auth UI ----
+        function setAuthMode(mode) {
+            authMode = mode;
+            authError.classList.add('hidden');
+            if (mode === 'signin') {
+                tabSignin.style.background = 'linear-gradient(135deg, var(--accent), var(--accent-2))';
+                tabSignin.style.color = 'var(--accent-contrast)';
+                tabSignup.style.background = 'transparent';
+                tabSignup.style.color = 'var(--text-secondary)';
+                authSubmitText.textContent = 'Sign In';
+                authPassword.autocomplete = 'current-password';
+            } else {
+                tabSignup.style.background = 'linear-gradient(135deg, var(--accent), var(--accent-2))';
+                tabSignup.style.color = 'var(--accent-contrast)';
+                tabSignin.style.background = 'transparent';
+                tabSignin.style.color = 'var(--text-secondary)';
+                authSubmitText.textContent = 'Create Account';
+                authPassword.autocomplete = 'new-password';
+            }
+        }
+        setAuthMode('signin');
+        tabSignin.addEventListener('click', () => setAuthMode('signin'));
+        tabSignup.addEventListener('click', () => setAuthMode('signup'));
+
+        function displayAuthError(err) {
+            let msg = err.message || 'Authentication failed.';
+            if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+                msg = 'Invalid email or password.';
+            } else if (err.code === 'auth/email-already-in-use') {
+                msg = 'An account with this email already exists.';
+            } else if (err.code === 'auth/weak-password') {
+                msg = 'Password should be at least 6 characters.';
+            } else if (err.code === 'auth/popup-closed-by-user') {
+                msg = 'Sign-in popup was closed.';
+            }
+            authError.textContent = msg;
+            authError.classList.remove('hidden');
+        }
+
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            authError.classList.add('hidden');
+            authSubmitBtn.disabled = true;
+            authSubmitText.textContent = authMode === 'signin' ? 'Signing in...' : 'Creating account...';
+            try {
+                if (authMode === 'signin') {
+                    await signInWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+                } else {
+                    await createUserWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+                }
+            } catch (err) {
+                displayAuthError(err);
+            } finally {
+                authSubmitBtn.disabled = false;
+                authSubmitText.textContent = authMode === 'signin' ? 'Sign In' : 'Create Account';
+            }
+        });
+
+        googleSigninBtn.addEventListener('click', async () => {
+            authError.classList.add('hidden');
+            googleSigninBtn.disabled = true;
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                displayAuthError(err);
+            } finally {
+                googleSigninBtn.disabled = false;
+            }
+        });
+
+        signoutBtn.addEventListener('click', async () => {
+            try {
+                await signOut(auth);
+                showToast('Signed out');
+            } catch {
+                showToast('Error signing out');
+            }
+        });
+
+        // ---- Auth State Listener ----
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            appLoader.classList.add('hidden');
+
+            if (unsubscribeShortcuts) { unsubscribeShortcuts(); unsubscribeShortcuts = null; }
+            if (unsubscribeTheme) { unsubscribeTheme(); unsubscribeTheme = null; }
+
+            if (user) {
+                authView.classList.add('hidden');
+                dashboardView.classList.remove('hidden');
+                hasAnimatedEntrance = false;
+
+                const displayName = user.email || user.displayName || 'Account';
+                userEmailDisplay.textContent = displayName;
+                if (user.photoURL) {
+                    userAvatar.src = user.photoURL;
+                    userAvatar.classList.remove('hidden');
+                    userAvatarFallback.classList.add('hidden');
+                } else {
+                    userAvatar.classList.add('hidden');
+                    userAvatarFallback.classList.remove('hidden');
+                    userAvatarFallback.textContent = (displayName[0] || 'U').toUpperCase();
+                }
+
+                // Sync theme from Firestore
+                const themeRef = doc(db, 'artifacts', appId, 'users', user.uid, 'settings', 'theme');
+                unsubscribeTheme = onSnapshot(themeRef, (snap) => {
+                    if (snap.exists()) {
+                        const saved = snap.data().theme;
+                        if (saved && saved !== currentTheme && THEMES.some(t => t.id === saved)) {
+                            selectTheme(saved, false);
+                        }
+                    }
+                }, () => {});
+
+                subscribeToShortcuts(user.uid);
+            } else {
+                dashboardView.classList.add('hidden');
+                authView.classList.remove('hidden');
+                shortcuts = [];
+                renderShortcuts();
+            }
+        });
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            signInWithCustomToken(auth, __initial_auth_token).catch(() => {});
+        }
+
+        function subscribeToShortcuts(uid) {
+            if (!uid) return;
+            const colRef = getUserShortcutsCollection(uid);
+            unsubscribeShortcuts = onSnapshot(
+                colRef,
+                (snapshot) => {
+                    const items = [];
+                    snapshot.forEach((docSnap) => items.push({ id: docSnap.id, ...docSnap.data() }));
+                    items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+                    shortcuts = items;
+                    renderShortcuts();
+                },
+                (err) => {
+                    console.error('Firestore sync error:', err);
+                    showToast('Failed to sync shortcuts');
+                }
+            );
+        }
+
+        // ---- Render Shortcuts with 3D Tilt, Sheen & Staggered Entrance ----
+        function renderShortcuts() {
+            shortcutsGrid.innerHTML = '';
+            shortcutsGrid.classList.toggle('compact-mode', isCompactMode);
+
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = q
+                ? shortcuts.filter(s => (s.title || '').toLowerCase().includes(q) || (s.url || '').toLowerCase().includes(q))
+                : shortcuts;
+
+            if (shortcuts.length === 0) {
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            } else {
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+            }
+
+            const shouldAnimate = !hasAnimatedEntrance;
+            if (filtered.length > 0) hasAnimatedEntrance = true;
+
+            filtered.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `shortcut-card group relative flex flex-col items-center w-[94px] sm:w-[104px] select-none cursor-pointer ${shouldAnimate ? 'tile-enter' : ''}`;
+                if (shouldAnimate) {
+                    card.style.animationDelay = `${Math.min(index * 45, 550)}ms`;
+                }
+                card.draggable = !q;
+                card.dataset.id = item.id;
+
+                // Three-dot hover menu button
+                const menuBtn = document.createElement('button');
+                menuBtn.type = 'button';
+                menuBtn.className = 'tile-menu-btn absolute -top-1.5 right-0.5 z-20 w-6 h-6 rounded-full theme-solid theme-text flex items-center justify-center shadow-lg';
+                menuBtn.title = 'Options';
+                menuBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`;
+
+                // Tile Dropdown
+                const tileDropdown = document.createElement('div');
+                tileDropdown.className = 'tile-dropdown hidden absolute top-6 right-0 w-36 theme-solid rounded-2xl shadow-2xl py-1.5 z-30 modal-animate';
+                tileDropdown.innerHTML = `
+                    <button type="button" class="open-btn w-full px-3.5 py-1.5 text-left text-xs theme-text hover:bg-white/10 transition-colors">Open new tab</button>
+                    <button type="button" class="copy-btn w-full px-3.5 py-1.5 text-left text-xs theme-text hover:bg-white/10 transition-colors">Copy URL</button>
+                    <button type="button" class="edit-btn w-full px-3.5 py-1.5 text-left text-xs theme-text hover:bg-white/10 transition-colors">Edit</button>
+                    <div class="my-1" style="border-top: 1px solid var(--surface-border);"></div>
+                    <button type="button" class="delete-btn w-full px-3.5 py-1.5 text-left text-xs text-red-400 hover:bg-red-500/10 transition-colors">Delete</button>
+                `;
+
+                menuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation(); e.preventDefault();
+                    closeAllDropdowns();
+                    tileDropdown.classList.remove('hidden');
+                    menuBtn.classList.add('active');
+                });
+                tileDropdown.querySelector('.open-btn').addEventListener('click', (e) => {
+                    e.stopPropagation(); e.preventDefault();
+                    closeAllDropdowns();
+                    window.open(normalizeUrl(item.url), '_blank', 'noopener,noreferrer');
+                });
+                tileDropdown.querySelector('.copy-btn').addEventListener('click', (e) => {
+                    e.stopPropagation(); e.preventDefault();
+                    closeAllDropdowns();
+                    const fullUrl = normalizeUrl(item.url);
+                    navigator.clipboard?.writeText(fullUrl).catch(() => {
+                        const ta = document.createElement('textarea');
+                        ta.value = fullUrl; document.body.appendChild(ta); ta.select();
+                        document.execCommand('copy'); ta.remove();
+                    });
+                    showToast('URL copied!');
+                });
+                tileDropdown.querySelector('.edit-btn').addEventListener('click', (e) => {
+                    e.stopPropagation(); e.preventDefault();
+                    closeAllDropdowns();
+                    openShortcutModal(item);
+                });
+                tileDropdown.querySelector('.delete-btn').addEventListener('click', (e) => {
+                    e.stopPropagation(); e.preventDefault();
+                    closeAllDropdowns();
+                    deleteShortcut(item);
+                });
+
+                // Anchor wrapper
+                const link = document.createElement('a');
+                link.href = normalizeUrl(item.url);
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.className = 'flex flex-col items-center w-full focus:outline-none';
+
+                // 3D Tilt Glass Box
+                const box = document.createElement('div');
+                box.className = 'shortcut-tile-box flex items-center justify-center';
+
+                // Ripple on click
+                box.addEventListener('pointerdown', (e) => createRipple(box, e));
+
+                // 3D Perspective Tilt on hover
+                card.addEventListener('pointermove', (e) => {
+                    const rect = box.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rx = ((y - rect.height / 2) / (rect.height / 2)) * -14;
+                    const ry = ((x - rect.width / 2) / (rect.width / 2)) * 14;
+                    box.style.transform = `translateY(-5px) scale(1.06) rotateX(${rx}deg) rotateY(${ry}deg)`;
+                });
+                card.addEventListener('pointerleave', () => {
+                    box.style.transform = '';
+                });
+
+                const iconUrl = getFaviconUrl(item.url, item.customIcon);
+                const fallbackLetter = (item.title || '?').trim()[0]?.toUpperCase() || '?';
+
+                if (iconUrl) {
+                    const img = document.createElement('img');
+                    img.src = iconUrl;
+                    img.alt = item.title;
+                    img.className = 'tile-icon-el w-10 h-10 object-contain rounded-lg pointer-events-none relative z-10';
+                    img.onerror = () => {
+                        img.remove();
+                        const fb = document.createElement('span');
+                        fb.className = 'tile-icon-el text-2xl font-bold theme-text pointer-events-none relative z-10';
+                        fb.textContent = fallbackLetter;
+                        box.appendChild(fb);
+                    };
+                    box.appendChild(img);
+                } else {
+                    const fb = document.createElement('span');
+                    fb.className = 'tile-icon-el text-2xl font-bold theme-text pointer-events-none relative z-10';
+                    fb.textContent = fallbackLetter;
+                    box.appendChild(fb);
+                }
+
+                const label = document.createElement('span');
+                label.className = 'mt-2.5 text-[12px] font-semibold theme-text text-center w-full truncate px-1 leading-tight';
+                label.textContent = item.title;
+
+                link.appendChild(box);
+                link.appendChild(label);
+                card.appendChild(menuBtn);
+                card.appendChild(tileDropdown);
+                card.appendChild(link);
+
+                // Drag & Drop Reorder
+                if (!q) {
+                    card.addEventListener('dragstart', (e) => {
+                        draggedShortcutId = item.id;
+                        card.classList.add('dragging');
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/plain', item.id);
+                    });
+                    card.addEventListener('dragend', () => {
+                        draggedShortcutId = null;
+                        card.classList.remove('dragging');
+                        document.querySelectorAll('.shortcut-card.drag-over').forEach(el => el.classList.remove('drag-over'));
+                    });
+                    card.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        if (draggedShortcutId && draggedShortcutId !== item.id) card.classList.add('drag-over');
+                    });
+                    card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+                    card.addEventListener('drop', async (e) => {
+                        e.preventDefault();
+                        card.classList.remove('drag-over');
+                        if (!draggedShortcutId || draggedShortcutId === item.id) return;
+                        await reorderShortcuts(draggedShortcutId, item.id);
+                    });
+                }
+
+                shortcutsGrid.appendChild(card);
+            });
+        }
+
+        function closeAllDropdowns() {
+            document.querySelectorAll('.tile-dropdown').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tile-menu-btn.active').forEach(el => el.classList.remove('active'));
+            globalMenuDropdown.classList.add('hidden');
+        }
+        document.addEventListener('click', closeAllDropdowns);
+
+        // ---- Firestore CRUD ----
+        async function reorderShortcuts(fromId, toId) {
+            if (!currentUser) return;
+            const fromIndex = shortcuts.findIndex(s => s.id === fromId);
+            const toIndex = shortcuts.findIndex(s => s.id === toId);
+            if (fromIndex === -1 || toIndex === -1) return;
+            const updated = [...shortcuts];
+            const [moved] = updated.splice(fromIndex, 1);
+            updated.splice(toIndex, 0, moved);
+            try {
+                const batch = writeBatch(db);
+                updated.forEach((item, idx) => {
+                    batch.update(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'shortcuts', item.id), { order: idx });
+                });
+                await batch.commit();
+            } catch {
+                showToast('Could not save order');
+            }
+        }
+
+        async function deleteShortcut(item) {
+            if (!currentUser) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'shortcuts', item.id));
+                showToast(`Deleted "${item.title}"`);
+            } catch {
+                showToast('Failed to delete shortcut');
+            }
+        }
+
+        async function addStarterPack() {
+            if (!currentUser) return;
+            addStarterPackBtn.disabled = true;
+            try {
+                const batch = writeBatch(db);
+                const colRef = getUserShortcutsCollection(currentUser.uid);
+                const baseOrder = shortcuts.length;
+                STARTER_PACK.forEach((item, idx) => {
+                    batch.set(doc(colRef), {
+                        title: item.title,
+                        url: item.url,
+                        customIcon: item.customIcon || '',
+                        order: baseOrder + idx,
+                        createdAt: Date.now()
+                    });
+                });
+                await batch.commit();
+                showToast('Starter pack added!');
+            } catch {
+                showToast('Failed to add starter pack');
+            } finally {
+                addStarterPackBtn.disabled = false;
+            }
+        }
+        addStarterPackBtn.addEventListener('click', addStarterPack);
+
+        // ---- Add / Edit Modal ----
+        function updateModalPreview() {
+            const title = shortcutNameInput.value.trim() || 'Shortcut Name';
+            const iconUrl = getFaviconUrl(shortcutUrlInput.value.trim(), shortcutIconInput.value.trim());
+            previewTitle.textContent = title;
+            if (iconUrl) {
+                previewIconImg.src = iconUrl;
+                previewIconImg.classList.remove('hidden');
+                previewIconFallback.classList.add('hidden');
+                previewIconImg.onerror = () => {
+                    previewIconImg.classList.add('hidden');
+                    previewIconFallback.classList.remove('hidden');
+                    previewIconFallback.textContent = (title[0] || '?').toUpperCase();
+                };
+            } else {
+                previewIconImg.classList.add('hidden');
+                previewIconFallback.classList.remove('hidden');
+                previewIconFallback.textContent = (title[0] || '?').toUpperCase();
+            }
+        }
+        shortcutNameInput.addEventListener('input', updateModalPreview);
+        shortcutUrlInput.addEventListener('input', updateModalPreview);
+        shortcutIconInput.addEventListener('input', updateModalPreview);
+
+        function openShortcutModal(item = null) {
+            if (item) {
+                modalTitle.textContent = 'Edit shortcut';
+                shortcutIdInput.value = item.id;
+                shortcutNameInput.value = item.title || '';
+                shortcutUrlInput.value = item.url || '';
+                shortcutIconInput.value = item.customIcon || '';
+            } else {
+                modalTitle.textContent = 'Add shortcut';
+                shortcutIdInput.value = '';
+                shortcutNameInput.value = '';
+                shortcutUrlInput.value = '';
+                shortcutIconInput.value = '';
+            }
+            updateModalPreview();
+            shortcutModal.classList.remove('hidden');
+            setTimeout(() => shortcutNameInput.focus(), 50);
+        }
+        function closeShortcutModal() { shortcutModal.classList.add('hidden'); }
+
+        addShortcutBtn.addEventListener('click', (e) => {
+            createRipple(document.getElementById('add-shortcut-box'), e);
+            openShortcutModal(null);
+        });
+        modalCloseBtn.addEventListener('click', closeShortcutModal);
+        modalCancelBtn.addEventListener('click', closeShortcutModal);
+        shortcutModal.addEventListener('click', (e) => { if (e.target === shortcutModal) closeShortcutModal(); });
+
+        shortcutForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+            const id = shortcutIdInput.value;
+            const title = shortcutNameInput.value.trim();
+            const url = normalizeUrl(shortcutUrlInput.value);
+            const customIcon = shortcutIconInput.value.trim();
+            if (!title || !url) return;
+            try {
+                if (id) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'shortcuts', id), { title, url, customIcon });
+                    showToast('Shortcut updated');
+                } else {
+                    await addDoc(getUserShortcutsCollection(currentUser.uid), {
+                        title, url, customIcon, order: shortcuts.length, createdAt: Date.now()
+                    });
+                    showToast('Shortcut added');
+                }
+                closeShortcutModal();
+            } catch {
+                showToast('Failed to save shortcut');
+            }
+        });
+
+        // ---- Search & Keyboard Shortcuts ----
+        searchToggleBtn.addEventListener('click', () => {
+            searchInput.classList.toggle('hidden');
+            if (!searchInput.classList.contains('hidden')) searchInput.focus();
+            else { searchInput.value = ''; searchQuery = ''; renderShortcuts(); }
+        });
+        searchInput.addEventListener('input', (e) => { searchQuery = e.target.value; renderShortcuts(); });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && !dashboardView.classList.contains('hidden')) {
+                e.preventDefault();
+                searchInput.classList.remove('hidden');
+                searchInput.focus();
+            } else if (e.key === 'Escape') {
+                closeShortcutModal();
+                closeConfirmModal();
+                closeThemeDrawer();
+                closeAllDropdowns();
+            }
+        });
+
+        // ---- Global Menu Actions ----
+        globalMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isHidden = globalMenuDropdown.classList.contains('hidden');
+            closeAllDropdowns();
+            if (isHidden) globalMenuDropdown.classList.remove('hidden');
+        });
+
+        globalMenuDropdown.addEventListener('click', async (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn || !currentUser) return;
+            const action = btn.dataset.action;
+            closeAllDropdowns();
+
+            if (action === 'sort-alpha') {
+                const sorted = [...shortcuts].sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+                const batch = writeBatch(db);
+                sorted.forEach((item, idx) => batch.update(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'shortcuts', item.id), { order: idx }));
+                await batch.commit();
+                showToast('Sorted alphabetically');
+            } else if (action === 'toggle-compact') {
+                isCompactMode = !isCompactMode;
+                compactToggleLabel.textContent = isCompactMode ? 'Standard view' : 'Compact view';
+                renderShortcuts();
+            } else if (action === 'export-json') {
+                const data = shortcuts.map(({ title, url, customIcon, order }) => ({ title, url, customIcon: customIcon || '', order }));
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'quicklaunch-shortcuts.json';
+                a.click();
+                showToast('Exported JSON');
+            } else if (action === 'import-json') {
+                importFileInput.click();
+            } else if (action === 'reset-defaults') {
+                openConfirmModal(
+                    'Load Starter Pack?',
+                    'This will replace your current shortcuts with the 12 default starter pack shortcuts.',
+                    async () => {
+                        const batch = writeBatch(db);
+                        const colRef = getUserShortcutsCollection(currentUser.uid);
+                        shortcuts.forEach(item => batch.delete(doc(colRef, item.id)));
+                        STARTER_PACK.forEach((item, idx) => {
+                            batch.set(doc(colRef), { title: item.title, url: item.url, customIcon: '', order: idx, createdAt: Date.now() });
+                        });
+                        await batch.commit();
+                        showToast('Starter pack loaded');
+                    }
+                );
+            }
+        });
+
+        importFileInput.addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file || !currentUser) return;
+            try {
+                const parsed = JSON.parse(await file.text());
+                if (!Array.isArray(parsed)) throw new Error('Invalid JSON');
+                const batch = writeBatch(db);
+                const colRef = getUserShortcutsCollection(currentUser.uid);
+                const baseOrder = shortcuts.length;
+                parsed.forEach((item, idx) => {
+                    if (item?.title && item?.url) {
+                        batch.set(doc(colRef), {
+                            title: String(item.title).slice(0, 40),
+                            url: normalizeUrl(String(item.url)),
+                            customIcon: item.customIcon ? String(item.customIcon) : '',
+                            order: baseOrder + idx,
+                            createdAt: Date.now()
+                        });
+                    }
+                });
+                await batch.commit();
+                showToast('Imported shortcuts!');
+            } catch {
+                showToast('Invalid JSON file');
+            } finally {
+                importFileInput.value = '';
+            }
+        });
+    </script>
+</body>
+</html>
